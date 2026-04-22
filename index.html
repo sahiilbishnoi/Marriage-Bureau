@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrange Marriage Bureau - Premium Matrimonial Services</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Swiper Slider CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --primary: #8B1538;
+            --primary-light: #A91B4A;
+            --primary-dark: #6B0F2A;
+            --accent: #D4AF37;
+            --accent-light: #E6C550;
+            --accent-dark: #B8941F;
+            --rose-gold: #ECC5C0;
+            --cream: #FAF8F5;
+            --dark: #1a1a1a;
+            --neutral: #666;
+            --white: #FFFFFF;
+            --success: #27AE60;
+            --error: #E74C3C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            background: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--primary-dark), var(--accent-dark));
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(30px) saturate(180%);
+            box-shadow: 0 2px 30px rgba(139, 21, 56, 0.06);
+            padding: 1.2rem 0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(139, 21, 56, 0.05);
+        }
+
+        .navbar.scrolled {
+            padding: 0.7rem 0;
+            box-shadow: 0 4px 40px rgba(139, 21, 56, 0.12);
+            background: rgba(255, 255, 255, 0.98) !important;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.4s;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.03);
+        }
+
+        .brand-icon {
+            font-size: 2.2rem;
+            filter: drop-shadow(0 2px 8px rgba(139, 21, 56, 0.3));
+            animation: heartPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes heartPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            15%,
+            35% {
+                transform: scale(1.15);
+            }
+
+            25% {
+                transform: scale(0.95);
+            }
+        }
+
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 600;
+            font-size: 0.94rem;
+            margin: 0 0.6rem;
+            padding: 0.6rem 1.2rem !important;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.3px;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 70%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link:hover::before {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .btn-nav {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            box-shadow: 0 5px 20px rgba(139, 21, 56, 0.25);
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(139, 21, 56, 0.35);
+            color: var(--white);
+        }
+
+        .user-badge {
+            background: linear-gradient(135deg, rgba(139, 21, 56, 0.1), rgba(212, 175, 55, 0.15));
+            color: var(--primary);
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 2px solid rgba(139, 21, 56, 0.2);
+            margin-right: 0.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-logout {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-logout:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(139, 21, 56, 0.3);
+        }
+
+        /* Hero Section with Swiper */
+        .hero-section {
+            margin-top: 85px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-swiper {
+            width: 100%;
+            height: 92vh;
+            min-height: 650px;
+        }
+
+        .hero-swiper .swiper-slide {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-swiper .swiper-slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(139, 21, 56, 0.85) 0%, rgba(107, 15, 42, 0.75) 50%, rgba(139, 21, 56, 0.85) 100%);
+            z-index: 1;
+        }
+
+        .hero-swiper .swiper-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            text-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            letter-spacing: 1px;
+            animation: fadeInUpHero 1s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: var(--rose-gold);
+            margin-bottom: 3rem;
+            max-width: 750px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            animation: fadeInUpHero 1s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUpHero {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUpHero 1s ease-out 0.4s both;
+        }
+
+        .btn-hero-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--primary);
+            padding: 1.1rem 3rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+            border: none;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-hero-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-hero-primary:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.6);
+            color: var(--primary);
+        }
+
+        .btn-hero-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            color: var(--white);
+            padding: 1.1rem 3rem;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-hero-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 15px 50px rgba(255, 255, 255, 0.4);
+            border-color: var(--white);
+        }
+
+        /* Swiper Pagination */
+        .hero-swiper .swiper-pagination-bullet {
+            width: 14px;
+            height: 14px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 1;
+            transition: all 0.4s;
+        }
+
+        .hero-swiper .swiper-pagination-bullet-active {
+            background: var(--accent);
+            width: 50px;
+            border-radius: 10px;
+        }
+
+        /* Swiper Navigation */
+        .hero-swiper .swiper-button-prev,
+        .hero-swiper .swiper-button-next {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s;
+        }
+
+        .hero-swiper .swiper-button-prev:hover,
+        .hero-swiper .swiper-button-next:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.15);
+        }
+
+        .hero-swiper .swiper-button-prev::after,
+        .hero-swiper .swiper-button-next::after {
+            font-size: 1.6rem;
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            opacity: 0.15;
+            animation: floatParticle 20s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) {
+            top: 20%;
+            left: 15%;
+            font-size: 3rem;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            top: 60%;
+            right: 20%;
+            font-size: 2.5rem;
+            animation-delay: 2s;
+        }
+
+        .particle:nth-child(3) {
+            bottom: 25%;
+            left: 25%;
+            font-size: 2rem;
+            animation-delay: 4s;
+        }
+
+        .particle:nth-child(4) {
+            top: 40%;
+            right: 15%;
+            font-size: 2.8rem;
+            animation-delay: 6s;
+        }
+
+        @keyframes floatParticle {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0.15;
+            }
+
+            25% {
+                transform: translate(30px, -40px) rotate(90deg);
+                opacity: 0.25;
+            }
+
+            50% {
+                transform: translate(0, -80px) rotate(180deg);
+                opacity: 0.15;
+            }
+
+            75% {
+                transform: translate(-30px, -40px) rotate(270deg);
+                opacity: 0.25;
+            }
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 6rem 0;
+            margin-top: -100px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 -5px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .stat-card {
+            text-align: center;
+            color: var(--white);
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(30px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15), transparent 70%);
+            transition: all 0.8s;
+            transform: scale(0);
+        }
+
+        .stat-card:hover::before {
+            transform: scale(1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .stat-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+            animation: bounceIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes bounceIcon {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            opacity: 0.95;
+            text-transform: uppercase;
+        }
+
+        /* Featured Profiles Slider */
+        .featured-section {
+            padding: 8rem 0;
+            background: linear-gradient(135deg, #FAF8F5 0%, #F5F0E8 100%);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--primary);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+            border-radius: 3px;
+        }
+
+        .section-subtitle {
+            color: var(--accent);
+            font-size: 1.05rem;
+            letter-spacing: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 2rem;
+        }
+
+        .profile-swiper {
+            padding: 2rem 0 4rem;
+        }
+
+        .profile-card {
+            background: var(--white);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(139, 21, 56, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 70px rgba(139, 21, 56, 0.2);
+        }
+
+        .profile-image {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .profile-card:hover .profile-image img {
+            transform: scale(1.08);
+        }
+
+        .profile-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        .profile-info {
+            padding: 2rem;
+        }
+
+        .profile-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .profile-details {
+            color: var(--neutral);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .profile-details i {
+            color: var(--accent);
+            margin-right: 0.5rem;
+            width: 20px;
+        }
+
+        .btn-view-profile {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-view-profile:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(139, 21, 56, 0.3);
+            color: var(--white);
+        }
+
+        /* Video Section */
+        .video-section {
+            padding: 8rem 0;
+            background: var(--cream);
+            position: relative;
+        }
+
+        .video-wrapper {
+            position: relative;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(139, 21, 56, 0.25);
+            transform: perspective(1500px) rotateY(0deg);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .video-wrapper:hover {
+            transform: perspective(1500px) rotateY(3deg);
+            box-shadow: 0 35px 100px rgba(139, 21, 56, 0.35);
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(139, 21, 56, 0.5), rgba(212, 175, 55, 0.4));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s;
+            cursor: pointer;
+        }
+
+        .video-overlay:hover {
+            opacity: 1;
+        }
+
+        .play-button {
+            width: 120px;
+            height: 120px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--primary);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.6);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .play-button:hover {
+            transform: scale(1.2);
+            box-shadow: 0 20px 70px rgba(212, 175, 55, 0.8);
+        }
+
+        /* Gallery Slider */
+        .gallery-section {
+            padding: 8rem 0;
+            background: linear-gradient(135deg, #F9F7F4 0%, var(--cream) 100%);
+        }
+
+        .gallery-swiper {
+            padding: 2rem 0 4rem;
+        }
+
+        .gallery-slide {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            height: 400px;
+            box-shadow: 0 15px 50px rgba(139, 21, 56, 0.15);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-slide:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(139, 21, 56, 0.25);
+        }
+
+        .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-slide:hover img {
+            transform: scale(1.12);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(139, 21, 56, 0.95) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 2.5rem;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .gallery-slide:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-text h4 {
+            color: var(--white);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .gallery-text p {
+            color: var(--rose-gold);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* Testimonials Slider */
+        .testimonial-section {
+            padding: 8rem 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-section::before {
+            content: '❝';
+            position: absolute;
+            font-size: 35rem;
+            color: rgba(255, 255, 255, 0.02);
+            top: -8rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: serif;
+        }
+
+        .testimonial-swiper {
+            padding: 3rem 0 5rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 35px;
+            padding: 3.5rem;
+            text-align: center;
+            color: var(--white);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .testimonial-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid var(--accent);
+            margin: 0 auto 2rem;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .testimonial-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-stars {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 3px;
+        }
+
+        .testimonial-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            margin-bottom: 2rem;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .testimonial-name {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .testimonial-location {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 8rem 0;
+            background: var(--white);
+        }
+
+        .about-image-box {
+            position: relative;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(139, 21, 56, 0.2);
+            height: 600px;
+        }
+
+        .about-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .about-image-box:hover img {
+            transform: scale(1.08);
+        }
+
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 800;
+        }
+
+        .about-content p {
+            color: var(--neutral);
+            line-height: 2;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, var(--white), #FAF8F5);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(139, 21, 56, 0.08);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-top: 6px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.08), transparent);
+            transition: left 0.8s;
+        }
+
+        .value-card:hover::before {
+            left: 100%;
+        }
+
+        .value-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 0 25px 70px rgba(139, 21, 56, 0.15);
+        }
+
+        .value-icon {
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 5px 15px rgba(139, 21, 56, 0.2));
+        }
+
+        .value-card h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            font-size: 1.7rem;
+            font-weight: 700;
+        }
+
+        .value-card p {
+            color: var(--neutral);
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 8rem 0;
+            background: linear-gradient(135deg, #F9F7F4 0%, var(--cream) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(139, 21, 56, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-top: 7px solid var(--primary);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 7px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 70px rgba(139, 21, 56, 0.2);
+        }
+
+        .service-icon {
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 5px 15px rgba(139, 21, 56, 0.2));
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--neutral);
+            line-height: 1.9;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .service-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        .service-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(139, 21, 56, 0.35);
+            color: var(--white);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 7rem 0;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '💕';
+            position: absolute;
+            font-size: 28rem;
+            opacity: 0.03;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: heartPulse 3s ease-in-out infinite;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            margin-bottom: 2rem;
+            font-weight: 800;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .cta-section p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            color: var(--rose-gold);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1a1a 100%);
+            color: var(--white);
+            padding: 6rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        footer h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-size: 1.7rem;
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        footer h4::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 1.2rem;
+            line-height: 1.9;
+            font-size: 1.02rem;
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: all 0.4s;
+            display: block;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 0;
+            font-size: 1.02rem;
+        }
+
+        footer a::before {
+            content: '→';
+            position: absolute;
+            left: -25px;
+            opacity: 0;
+            transition: all 0.4s;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+            padding-left: 30px;
+        }
+
+        footer a:hover::before {
+            opacity: 1;
+            left: 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 15px;
+            transition: all 0.4s;
+            border-left: 4px solid transparent;
+        }
+
+        .contact-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-left-color: var(--accent);
+            transform: translateX(8px);
+        }
+
+        .contact-icon {
+            font-size: 1.7rem;
+            color: var(--accent);
+            min-width: 35px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 55px;
+            height: 55px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.4rem;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            color: var(--primary);
+            border-color: var(--accent);
+            transform: translateY(-10px) rotate(360deg);
+        }
+
+        /* WhatsApp & Scroll Buttons */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, #25D366, #1DA851);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            cursor: pointer;
+            box-shadow: 0 12px 45px rgba(37, 211, 102, 0.5);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+            text-decoration: none;
+            animation: pulseWhatsApp 3s infinite;
+        }
+
+        @keyframes pulseWhatsApp {
+
+            0%,
+            100% {
+                box-shadow: 0 12px 45px rgba(37, 211, 102, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 12px 60px rgba(37, 211, 102, 0.9), 0 0 0 15px rgba(37, 211, 102, 0.2);
+            }
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.2);
+            background: linear-gradient(135deg, #1DA851, #128C3E);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 9rem;
+            right: 2.5rem;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 10px 35px rgba(139, 21, 56, 0.4);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 998;
+        }
+
+        .scroll-top.visible {
+            display: flex;
+        }
+
+        .scroll-top:hover {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--primary);
+            transform: translateY(-12px) scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 3rem;
+            }
+
+            .hero-swiper .swiper-button-prev,
+            .hero-swiper .swiper-button-next {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .hero-swiper {
+                height: 75vh;
+                min-height: 550px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .btn-hero-primary,
+            .btn-hero-secondary {
+                padding: 1rem 2.2rem;
+                font-size: 1rem;
+            }
+
+            .stat-number {
+                font-size: 3rem;
+            }
+
+            .hero-swiper .swiper-button-prev,
+            .hero-swiper .swiper-button-next {
+                width: 50px;
+                height: 50px;
+            }
+
+            .hero-swiper .swiper-button-prev::after,
+            .hero-swiper .swiper-button-next::after {
+                font-size: 1.3rem;
+            }
+
+            .whatsapp-btn {
+                width: 65px;
+                height: 65px;
+                font-size: 2.2rem;
+            }
+
+            .scroll-top {
+                width: 58px;
+                height: 58px;
+            }
+
+            .value-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-icon">💝</span>
+                <span>Arrange Marriage</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="checkLoginAndNavigate(event, 'profiles.html')">Browse
+                            Profiles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item" id="authButtons">
+                        <!-- Auth buttons will be inserted here -->
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Swiper Slider -->
+    <section class="hero-section">
+        <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=80');">
+                    <div class="particles">
+                        <div class="particle">💕</div>
+                        <div class="particle">💖</div>
+                        <div class="particle">💝</div>
+                        <div class="particle">💗</div>
+                    </div>
+                    <div class="container hero-content">
+                        <div>
+                            <h1>Find Your Perfect Match</h1>
+                            <p>Professional matrimonial services trusted by thousands of families across India</p>
+                            <div class="hero-buttons">
+                                <a href="signup.html" class="btn-hero-primary">Register Now</a>
+                                <a href="#" onclick="checkLoginAndNavigate(event, 'profiles.html')"
+                                    class="btn-hero-secondary">Browse Profiles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="swiper-slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1400&q=80');">
+                    <div class="particles">
+                        <div class="particle">💕</div>
+                        <div class="particle">💖</div>
+                        <div class="particle">💝</div>
+                        <div class="particle">💗</div>
+                    </div>
+                    <div class="container hero-content">
+                        <div>
+                            <h1>Trusted By Thousands</h1>
+                            <p>Over 10,000 successful marriages arranged with care, trust, and discretion</p>
+                            <div class="hero-buttons">
+                                <a href="#about" class="btn-hero-primary">Learn More</a>
+                                <a href="#contact" class="btn-hero-secondary">Contact Us</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="swiper-slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1400&q=80');">
+                    <div class="particles">
+                        <div class="particle">💕</div>
+                        <div class="particle">💖</div>
+                        <div class="particle">💝</div>
+                        <div class="particle">💗</div>
+                    </div>
+                    <div class="container hero-content">
+                        <div>
+                            <h1>Your Wedding Journey</h1>
+                            <p>From matchmaking to wedding planning - we handle everything with perfection</p>
+                            <div class="hero-buttons">
+                                <a href="signup.html" class="btn-hero-primary">Get Started</a>
+                                <a href="#services" class="btn-hero-secondary">Explore Services</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="swiper-slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1400&q=80');">
+                    <div class="particles">
+                        <div class="particle">💕</div>
+                        <div class="particle">💖</div>
+                        <div class="particle">💝</div>
+                        <div class="particle">💗</div>
+                    </div>
+                    <div class="container hero-content">
+                        <div>
+                            <h1>Celebrate Love & Tradition</h1>
+                            <p>Creating meaningful connections that honor values and last a lifetime</p>
+                            <div class="hero-buttons">
+                                <a href="signup.html" class="btn-hero-primary">Join Today</a>
+                                <a href="#" onclick="checkLoginAndNavigate(event, 'profiles.html')"
+                                    class="btn-hero-secondary">Meet Matches</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 5 -->
+                <div class="swiper-slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1400&q=80');">
+                    <div class="particles">
+                        <div class="particle">💕</div>
+                        <div class="particle">💖</div>
+                        <div class="particle">💝</div>
+                        <div class="particle">💗</div>
+                    </div>
+                    <div class="container hero-content">
+                        <div>
+                            <h1>Where Dreams Meet Reality</h1>
+                            <p>25 years of expertise in bringing hearts together with care and dedication</p>
+                            <div class="hero-buttons">
+                                <a href="#testimonials" class="btn-hero-primary">Success Stories</a>
+                                <a href="#contact" class="btn-hero-secondary">Get In Touch</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+
+            <!-- Pagination -->
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="stat-card">
+                        <div class="stat-icon">💑</div>
+                        <div class="stat-number" data-count="10000">0+</div>
+                        <div class="stat-label">Successful Marriages</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-number" data-count="50000">0+</div>
+                        <div class="stat-label">Registered Members</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-number" data-count="25">0+</div>
+                        <div class="stat-label">Years of Excellence</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-number" data-count="98">0%</div>
+                        <div class="stat-label">Client Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Profiles Slider -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Featured Profiles</h2>
+                <p class="section-subtitle">MEET YOUR PERFECT MATCH</p>
+            </div>
+
+            <div class="swiper profile-swiper" data-aos="fade-up" data-aos-delay="200">
+                <div class="swiper-wrapper">
+                    <!-- Profile 1 -->
+                    <div class="swiper-slide">
+                        <div class="profile-card">
+                            <div class="profile-image">
+                                <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?w=600&q=80"
+                                    alt="Profile">
+                                <div class="profile-badge">Verified ✓</div>
+                            </div>
+                            <div class="profile-info">
+                                <h3 class="profile-name">Rahul Sharma</h3>
+                                <div class="profile-details">
+                                    <p><i class="bi bi-briefcase-fill"></i> Software Engineer</p>
+                                    <p><i class="bi bi-geo-alt-fill"></i> Mumbai, Maharashtra</p>
+                                    <p><i class="bi bi-mortarboard-fill"></i> B.Tech, IIT Delhi</p>
+                                    <p><i class="bi bi-calendar-fill"></i> 28 Years</p>
+                                </div>
+                                <a href="#" onclick="checkLoginAndNavigate(event, 'profiles.html')"
+                                    class="btn-view-profile">View Profile</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile 2 -->
+                    <div class="swiper-slide">
+                        <div class="profile-card">
+                            <div class="profile-image">
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80"
+                                    alt="Profile">
+                                <div class="profile-badge">Verified ✓</div>
+                            </div>
+                            <div class="profile-info">
+                                <h3 class="profile-name">Priya Malhotra</h3>
+                                <div class="profile-details">
+                                    <p><i class="bi bi-briefcase-fill"></i> Doctor (MBBS)</p>
+                                    <p><i class="bi bi-geo-alt-fill"></i> Delhi, NCR</p>
+                                    <p><i class="bi bi-mortarboard-fill"></i> MBBS, AIIMS</p>
+                                    <p><i class="bi bi-calendar-fill"></i> 26 Years</p>
+                                </div>
+                                <a href="#" onclick="checkLoginAndNavigate(event, 'profiles.html')"
+                                    class="btn-view-profile">View Profile</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile 3 -->
+                    <div class="swiper-slide">
+                        <div class="profile-card">
+                            <div class="profile-image">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80"
+                                    alt="Profile">
+                                <div class="profile-badge">Verified ✓</div>
+                            </div>
+                            <div class="profile-info">
+                                <h3 class="profile-name">Amit Patel</h3>
+                                <div class="profile-details">
+                                    <p><i class="bi bi-briefcase-fill"></i> Business Owner</p>
+                                    <p><i class="bi bi-geo-alt-fill"></i> Bangalore, Karnataka</p>
+                                    <p><i class="bi bi-mortarboard-fill"></i> MBA, IIM Ahmedabad</p>
+                                    <p><i class="bi bi-calendar-fill"></i> 30 Years</p>
+                                </div>
+                                <a href="#" onclick="checkLoginAndNavigate(event, 'profiles.html')"
+                                    class="btn-view-profile">View Profile</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile 4 -->
+                    <div class="swiper-slide">
+                        <div class="profile-card">
+                            <div class="profile-image">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80"
+                                    alt="Profile">
+                                <div class="profile-badge">Verified ✓</div>
+                            </div>
+                            <div class="profile-info">
+                                <h3 class="profile-name">Sneha Reddy</h3>
+                                <div class="profile-details">
+                                    <p><i class="bi bi-briefcase-fill"></i> Chartered Accountant</p>
+                                    <p><i class="bi bi-geo-alt-fill"></i> Hyderabad, Telangana</p>
+                                    <p><i class="bi bi-mortarboard-fill"></i> CA, ICAI</p>
+                                    <p><i class="bi bi-calendar-fill"></i> 27 Years</p>
+                                </div>
+                                <a href="#" onclick="checkLoginAndNavigate(event, 'profiles.html')"
+                                    class="btn-view-profile">View Profile</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile 5 -->
+                    <div class="swiper-slide">
+                        <div class="profile-card">
+                            <div class="profile-image">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80"
+                                    alt="Profile">
+                                <div class="profile-badge">Verified ✓</div>
+                            </div>
+                            <div class="profile-info">
+                                <h3 class="profile-name">Vikram Singh</h3>
+                                <div class="profile-details">
+                                    <p><i class="bi bi-briefcase-fill"></i> Civil Engineer</p>
+                                    <p><i class="bi bi-geo-alt-fill"></i> Pune, Maharashtra</p>
+                                    <p><i class="bi bi-mortarboard-fill"></i> B.Tech, NIT Trichy</p>
+                                    <p><i class="bi bi-calendar-fill"></i> 29 Years</p>
+                                </div>
+                                <a href="#" onclick="checkLoginAndNavigate(event, 'profiles.html')"
+                                    class="btn-view-profile">View Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Watch Our Story</h2>
+                <p class="section-subtitle">EXCELLENCE IN MATCHMAKING</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-10 mx-auto" data-aos="zoom-in" data-aos-delay="200">
+                   <video autoplay muted loop playsinline width="100%">
+  <source src="https://res.cloudinary.com/dgooonyfx/video/upload/v1773577064/Wedding_Invite_I_Best_Digital_Wedding_Invitation___Caricature_Design___Graph%C4%93_Weddings_xkdmkt.mp4" type="video/mp4">
+</video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">About Arrange Marriage Bureau</h2>
+                <p class="section-subtitle">PREMIUM MATRIMONIAL SERVICES</p>
+            </div>
+
+            <div class="row align-items-center mb-5" data-aos="fade-up" data-aos-delay="200">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="about-image-box">
+                        <img src="https://cdn0.weddingwire.in/article-gallery-o/00000/original/1280/jpg/articulos-india/2019/non-troncales/marriage-bureau-in-delhi/infinitememories-takeitforward-marriagebureauindelhi.jpeg"
+                            alt="About Us">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <h3>Who We Are</h3>
+                        <p>With over 25 years of experience, Arrange Marriage Bureau is India's most trusted matrimonial
+                            service. We've successfully brought together thousands of couples with genuine compatibility
+                            and shared values.</p>
+                        <p>Our expert team understands the importance of finding the right life partner. We combine
+                            traditional values with modern technology to ensure accurate matchmaking.</p>
+                        <h3 class="mt-4">Our Commitment</h3>
+                        <p>We believe in creating meaningful connections based on trust, compatibility, and mutual
+                            respect. Every profile is verified, and every match is carefully considered.</p>
+                        <p>Your privacy and confidentiality are our top priorities. We maintain the highest standards of
+                            discretion and professionalism in all our operations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="value-grid" data-aos="fade-up" data-aos-delay="400">
+                <div class="value-card">
+                    <div class="value-icon">✓</div>
+                    <h4>Verified Profiles</h4>
+                    <p>All members are thoroughly screened and verified for authenticity and background checks.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🔒</div>
+                    <h4>Complete Privacy</h4>
+                    <p>Your personal information is secured with highest encryption and privacy standards.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">👥</div>
+                    <h4>Expert Counselors</h4>
+                    <p>Our experienced matchmakers provide personalized guidance throughout your journey.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">⚡</div>
+                    <h4>Quick Matching</h4>
+                    <p>Using advanced algorithms, we find compatible matches quickly and efficiently.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h4>Success Focused</h4>
+                    <p>We're committed to ensuring successful outcomes and lasting relationships.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">📱</div>
+                    <h4>24/7 Support</h4>
+                    <p>Our dedicated support team is always available to assist you with any queries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Slider -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Wedding Memories</h2>
+                <p class="section-subtitle">CAPTURED MOMENTS OF JOY</p>
+            </div>
+
+            <div class="swiper gallery-swiper" data-aos="fade-up" data-aos-delay="200">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="gallery-slide">
+                            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80"
+                                alt="Wedding">
+                            <div class="gallery-overlay">
+                                <div class="gallery-text">
+                                    <h4>Traditional Ceremony</h4>
+                                    <p>Beautiful union of hearts</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gallery-slide">
+                            <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=800&q=80"
+                                alt="Wedding">
+                            <div class="gallery-overlay">
+                                <div class="gallery-text">
+                                    <h4>Joyful Moments</h4>
+                                    <p>Celebration of love</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gallery-slide">
+                            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&q=80"
+                                alt="Wedding">
+                            <div class="gallery-overlay">
+                                <div class="gallery-text">
+                                    <h4>Sacred Vows</h4>
+                                    <p>Promises for eternity</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gallery-slide">
+                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80"
+                                alt="Wedding">
+                            <div class="gallery-overlay">
+                                <div class="gallery-text">
+                                    <h4>Grand Celebration</h4>
+                                    <p>Family and friends unite</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gallery-slide">
+                            <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800&q=80"
+                                alt="Wedding">
+                            <div class="gallery-overlay">
+                                <div class="gallery-text">
+                                    <h4>Beautiful Bond</h4>
+                                    <p>Beginning of forever</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gallery-slide">
+                            <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=80"
+                                alt="Wedding">
+                            <div class="gallery-overlay">
+                                <div class="gallery-text">
+                                    <h4>Magical Evening</h4>
+                                    <p>Dreams come true</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Slider -->
+    <section class="testimonial-section" id="testimonials">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" style="color: var(--white);">Success Stories</h2>
+                <p class="section-subtitle" style="color: var(--accent);">HAPPY COUPLES SPEAK</p>
+            </div>
+
+            <div class="swiper testimonial-swiper" data-aos="fade-up" data-aos-delay="200">
+                <div class="swiper-wrapper">
+                    <!-- Testimonial 1 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-image">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0QHwlwCL3cBnxnmXZk6ze1bH4pFKaAGdsfQ&s"
+                                    alt="Client">
+                            </div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">"Found my perfect match within 3 months! The team was
+                                professional, supportive, and genuinely cared about finding the right person for me.
+                                Highly recommend!"</p>
+                            <div class="testimonial-name">Priya & Rahul</div>
+                            <div class="testimonial-location">Mumbai, Maharashtra</div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-image">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEuaZMWQUe7u9ZIRuTgoCMwYL1FMOuDeSYFw&s"
+                                    alt="Client">
+                            </div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">"Excellent service! The verification process gave us confidence.
+                                We're now happily married for 2 years. Thank you for bringing us together!"</p>
+                            <div class="testimonial-name">Amit & Sneha</div>
+                            <div class="testimonial-location">Delhi, NCR</div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-image">
+                                <img src="https://img.freepik.com/free-vector/smiling-woman-with-braided-hair_1308-174961.jpg?semt=ais_hybrid&w=740&q=80"
+                                    alt="Client">
+                            </div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">"The counselors understood our requirements perfectly. They
+                                helped us find compatible matches and guided us throughout. Forever grateful!"</p>
+                            <div class="testimonial-name">Anjali & Vikram</div>
+                            <div class="testimonial-location">Bangalore, Karnataka</div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-image">
+                                <img src="https://img.freepik.com/premium-vector/man-avatar-profile-picture-isolated-background-avatar-profile-picture-man_1293239-4841.jpg?semt=ais_hybrid&w=740&q=80"
+                                    alt="Client">
+                            </div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">"Best decision we made! The personalized approach and attention
+                                to detail made all the difference. We found our soulmates here!"</p>
+                            <div class="testimonial-name">Rohan & Kavya</div>
+                            <div class="testimonial-location">Pune, Maharashtra</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Our Premium Services</h2>
+                <p class="section-subtitle">COMPREHENSIVE MATRIMONIAL SOLUTIONS</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="service-card">
+                        <div class="service-icon">👰</div>
+                        <h3>Profile Creation</h3>
+                        <p>Create a comprehensive profile with detailed information, preferences, and photos to help us
+                            find your perfect match.</p>
+                        <a href="signup.html" class="service-btn">Get Started</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon">🔍</div>
+                        <h3>Smart Matching</h3>
+                        <p>Our advanced matching algorithm considers compatibility, values, and lifestyle to find ideal
+                            matches for you.</p>
+                        <a href="#" onclick="checkLoginAndNavigate(event, 'profiles.html')" class="service-btn">Browse
+                            Profiles</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon">💬</div>
+                        <h3>Guided Communication</h3>
+                        <p>Safely communicate with potential matches through our secure messaging platform with expert
+                            guidance.</p>
+                        <a href="#contact" class="service-btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">🎯</div>
+                        <h3>Relationship Counseling</h3>
+                        <p>Expert counseling to help you understand compatibility and build a strong foundation for
+                            marriage.</p>
+                        <a href="#contact" class="service-btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card">
+                        <div class="service-icon">💍</div>
+                        <h3>Wedding Planning</h3>
+                        <p>Complete wedding planning services from venue selection to decoration and coordination of all
+                            events.</p>
+                        <a href="#contact" class="service-btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-card">
+                        <div class="service-icon">🌍</div>
+                        <h3>NRI/Overseas Services</h3>
+                        <p>Specialized services for NRI families and overseas clients with international coordination
+                            and support.</p>
+                        <a href="#contact" class="service-btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container" data-aos="zoom-in">
+            <h2>Ready to Find Your Life Partner?</h2>
+            <p>Join thousands of happy couples who found their perfect match with us</p>
+            <div class="hero-buttons">
+                <a href="signup.html" class="btn-hero-primary">Register Now</a>
+                <a href="#" onclick="checkLoginAndNavigate(event, 'profiles.html')" class="btn-hero-secondary">Browse
+                    Profiles</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h4>Arrange Marriage Bureau</h4>
+                    <p class="mb-3"><em>"Bringing Hearts Together Since 1999"</em></p>
+                    <p>India's most trusted matrimonial service with over 25 years of experience. We specialize in
+                        creating meaningful connections and organizing beautiful weddings.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-link" title="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="social-link" title="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="social-link" title="Twitter">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" class="social-link" title="YouTube">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h4>Quick Links</h4>
+                    <a href="#about">About Us</a>
+                    <a href="#services">Services</a>
+                    <a href="#" onclick="checkLoginAndNavigate(event, 'profiles.html')">Browse Profiles</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#testimonials">Success Stories</a>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Refund Policy</a>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h4>Contact Us</h4>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                        <div>
+                            <strong>Office Address</strong><br>
+                            <span>3rd floor, Bala g tower, opp Gurudawara,Nagori Gate <br>Hisar, Haryana-125001</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+                        <div>
+                            <strong>Phone Numbers</strong><br>
+                            <a href="tel:8059242675">8059242675</a>
+                        </div>
+                        <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+                        <div>
+                            <strong>Phone Numbers</strong><br>
+                             <a href="tel:9991055639">9991055639</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5 pt-4" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                <p>&copy; 2026 Marriage Bureau & Wedding Planner. All rights reserved.</p>
+                <p style="color: var(--accent); font-weight: 600;">Regd. No. 06-12-2020-00095</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/918059242675" class="whatsapp-btn" target="_blank" title="Chat with us on WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic'
+        });
+
+        // Hero Swiper
+        const heroSwiper = new Swiper('.hero-swiper', {
+            loop: true,
+            speed: 1200,
+            effect: 'fade',
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+
+        // Profile Swiper
+        const profileSwiper = new Swiper('.profile-swiper', {
+            loop: true,
+            speed: 800,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                320: {
+                    slidesPerView: 1,
+                    spaceBetween: 20
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 40
+                }
+            }
+        });
+
+        // Gallery Swiper
+        const gallerySwiper = new Swiper('.gallery-swiper', {
+            loop: true,
+            speed: 800,
+            autoplay: {
+                delay: 3500,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                320: {
+                    slidesPerView: 1,
+                    spaceBetween: 20
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 40
+                }
+            }
+        });
+
+        // Testimonial Swiper
+        const testimonialSwiper = new Swiper('.testimonial-swiper', {
+            loop: true,
+            speed: 800,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                320: {
+                    slidesPerView: 1,
+                    spaceBetween: 20
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 40
+                }
+            }
+        });
+
+        // Auth Functions
+        function updateAuthUI() {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+            const userEmail = sessionStorage.getItem('userEmail');
+            const authButtons = document.getElementById('authButtons');
+
+            if (isLoggedIn && userEmail) {
+                const userName = userEmail.split('@')[0];
+                const displayName = userName.charAt(0).toUpperCase() + userName.slice(1);
+
+                authButtons.innerHTML = `
+                    <span class="user-badge"><i class="bi bi-person-circle"></i> ${displayName}</span>
+                    <a href="userprofile.html" class="btn-nav me-2">My Profile</a>
+                    <a href="#" onclick="logout(event)" class="btn-logout">Logout</a>
+                `;
+
+                document.querySelectorAll('a[href="signup.html"]').forEach(btn => {
+                    if (btn.textContent.includes('Register')) {
+                        btn.style.display = 'none';
+                    }
+                });
+            } else {
+                authButtons.innerHTML = `<a href="login.html" class="btn-nav">Login</a>`;
+            }
+        }
+
+        function logout(event) {
+            event.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                sessionStorage.removeItem('isLoggedIn');
+                sessionStorage.removeItem('userEmail');
+                sessionStorage.removeItem('isAdmin');
+                alert('Logged out successfully!');
+                updateAuthUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function checkLoginAndNavigate(event, targetPage) {
+            event.preventDefault();
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+
+            if (isLoggedIn) {
+                window.location.href = targetPage;
+            } else {
+                alert('Please login to access profiles. You will be redirected to the login page.');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1000);
+            }
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Counter Animation
+        let countersAnimated = false;
+
+        function animateCounters() {
+            if (countersAnimated) return;
+            countersAnimated = true;
+
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.dataset.count);
+                const suffix = stat.textContent.replace(/[0-9]/g, '');
+                let current = 0;
+                const increment = target / 80;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = Math.floor(current) + suffix;
+                }, 25);
+            });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        // Scroll to Top
+        const scrollTop = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const navbar = document.getElementById('navbar');
+                        const navbarHeight = navbar.offsetHeight;
+                        const targetPosition = target.offsetTop - navbarHeight;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthUI();
+        });
+    </script>
+
+</body>
+
+</html>
